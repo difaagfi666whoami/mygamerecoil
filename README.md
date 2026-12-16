@@ -21,6 +21,25 @@ MyGameRecoil adalah skrip Python dengan panel GUI untuk mengatur kompensasi gera
 
 ## Instalasi
 
+### Jika memakai Windows: pasang Python terlebih dahulu
+
+Kalau Python belum ada di komputer:
+
+1. Buka halaman resmi [Python untuk Windows](https://www.python.org/downloads/windows/) atau cari **Python** di Microsoft Store.
+2. Dari python.org, unduh dan jalankan **Python install manager**, lalu pilih **Install**. Lewat Microsoft Store, pilih **Install** pada halaman Python install manager.
+3. Setelah selesai, buka Command Prompt baru. Klik Start, ketik `cmd`, lalu tekan Enter.
+4. Ketik perintah berikut untuk memastikan Python tersedia:
+
+   ```bat
+   python --version
+   ```
+
+   Jika pengelola Python meminta memasang runtime saat pertama kali dijalankan, setujui pemasangannya. Setelah selesai, ulangi perintah di atas. Pastikan versi yang muncul adalah Python 3.9 atau lebih baru.
+
+5. Jika muncul pesan bahwa `python` tidak dikenali, lihat [panduan resmi pemecahan masalah Windows](https://docs.python.org/3/using/windows.html#troubleshooting) atau tutup dan buka kembali Command Prompt setelah instalasi.
+
+Panduan ini menggunakan perintah `python` di Command Prompt. Jika komputer kamu hanya mengenali launcher lama `py`, kamu bisa mengganti `python` dengan `py` pada perintah Windows di bawah.
+
 ### 1. Unduh repository
 
 Cara paling mudah: buka [repository MyGameRecoil](https://github.com/difaagfi666whoami/mygamerecoil), pilih **Code → Download ZIP**, lalu ekstrak arsipnya. Atau gunakan Git:
@@ -30,7 +49,7 @@ git clone https://github.com/difaagfi666whoami/mygamerecoil.git
 cd mygamerecoil
 ```
 
-Jika mengunduh ZIP, buka Terminal atau Command Prompt di folder hasil ekstrak yang berisi `requirements.txt` dan `no_recoil.py`.
+Jika mengunduh ZIP, buka folder hasil ekstrak yang berisi `requirements.txt` dan `no_recoil.py`. Di Windows, klik address bar File Explorer, ketik `cmd`, lalu tekan Enter untuk membuka Command Prompt langsung di folder tersebut. Di macOS/Linux, buka Terminal lalu masuk ke folder proyek dengan `cd`.
 
 ### 2. Pasang dependency
 
@@ -38,11 +57,11 @@ Jalankan perintah yang sesuai dengan sistem operasi:
 
 | Sistem | Perintah |
 | --- | --- |
-| Windows | `py -m pip install -r requirements.txt` |
+| Windows | `python -m pip install -r requirements.txt` |
 | macOS | `python3 -m pip install -r requirements.txt` |
 | Linux | `python3 -m pip install -r requirements.txt` |
 
-Jika perintah `py` tersedia di Windows, gunakan itu untuk memastikan paket terpasang pada Python yang benar. Di macOS/Linux, gunakan `python3`.
+Di macOS/Linux, gunakan `python3`.
 
 ## Menjalankan
 
@@ -50,7 +69,7 @@ Dari folder repository yang sama, jalankan:
 
 | Sistem | Perintah |
 | --- | --- |
-| Windows | `py no_recoil.py` |
+| Windows | `python no_recoil.py` |
 | macOS | `python3 no_recoil.py` |
 | Linux | `python3 no_recoil.py` |
 
@@ -96,7 +115,7 @@ Nilai ini hanya titik awal. Hasil dapat berbeda bergantung pada pengaturan dan l
 
 | Masalah | Yang bisa dicoba |
 | --- | --- |
-| `python` atau `pip` tidak ditemukan | Windows: coba `py`; macOS/Linux: coba `python3 -m pip`. Pastikan Python 3.9+ terpasang. |
+| `python` atau `pip` tidak ditemukan | Windows: buka Command Prompt baru dan cek alias Python atau gunakan `py` jika tersedia; macOS/Linux: gunakan `python3 -m pip`. Pastikan Python 3.9+ terpasang. |
 | `No module named 'pynput'` | Dari folder proyek, jalankan kembali perintah instalasi dependency di atas. |
 | `No module named 'tkinter'` | Linux: pasang paket `python3-tk` melalui pengelola paket distro. Pada OS lain, gunakan instalasi Python yang menyertakan Tcl/Tk. |
 | Panel GUI tidak muncul | Pastikan kamu menjalankan skrip dari sesi desktop, bukan terminal tanpa GUI. |
