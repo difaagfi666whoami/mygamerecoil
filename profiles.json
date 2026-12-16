@@ -1,0 +1,46 @@
+{
+    "Beryl M762": {
+        "vertical_strength": 8,
+        "horizontal_strength": 1,
+        "tick_rate": 0.01,
+        "ramp_up_ticks": 7,
+        "decay_ticks": 40,
+        "decay_factor": 0.65,
+        "max_duration": 4.0,
+        "horizontal_pattern": [0, 1, -1, 1, -1, 0, 1, -1, 1, -1],
+        "hotkey": "F1"
+    },
+    "M416": {
+        "vertical_strength": 5,
+        "horizontal_strength": 1,
+        "tick_rate": 0.01,
+        "ramp_up_ticks": 5,
+        "decay_ticks": 35,
+        "decay_factor": 0.7,
+        "max_duration": 4.0,
+        "horizontal_pattern": [0, 1, 0, -1, 1, -1, 0, 1],
+        "hotkey": "F2"
+    },
+    "AKM": {
+        "vertical_strength": 9,
+        "horizontal_strength": 2,
+        "tick_rate": 0.01,
+        "ramp_up_ticks": 8,
+        "decay_ticks": 45,
+        "decay_factor": 0.6,
+        "max_duration": 4.0,
+        "horizontal_pattern": [0, 1, -1, 1, -1, 2, -1, 0, -2, 1],
+        "hotkey": "F3"
+    },
+    "Custom": {
+        "vertical_strength": 6,
+        "horizontal_strength": 0,
+        "tick_rate": 0.01,
+        "ramp_up_ticks": 5,
+        "decay_ticks": 35,
+        "decay_factor": 0.7,
+        "max_duration": 4.0,
+        "horizontal_pattern": [0, 1, -1, 1, -1, 0],
+        "hotkey": "F4"
+    }
+}
