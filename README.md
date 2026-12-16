@@ -1,66 +1,113 @@
 # 🎯 MyGameRecoil — No-Recoil Script for PUBG-like Games
 
-Script no-recoil untuk game dengan mekanik firing mirip PUBG, khususnya Beryl M762 dan M416. Panel kontrol menyediakan pengaturan profil dan nilai secara langsung.
+MyGameRecoil adalah skrip Python dengan panel GUI untuk mengatur kompensasi gerakan mouse pada game yang memiliki mekanik firing mirip PUBG. Profil bawaan mencakup Beryl M762, M416, AKM, dan Custom; kalibrasi awal ditujukan untuk 800 DPI, ADS 35, dan VertSens 1.00–1.02.
+
+> **Gunakan hanya di lingkungan offline, privat, atau pengujian yang secara jelas mengizinkan skrip input.** Penggunaan di match publik dapat melanggar aturan game dan berisiko menyebabkan sanksi akun. Skrip ini tidak mendeteksi jendela game: saat aktif, gerakan mouse dapat terjadi di aplikasi lain juga. Matikan dengan F8 sebelum berpindah aplikasi.
 
 ## Fitur
 
-- Panel kontrol GUI berbasis `tkinter` dengan slider.
-- Profil multi-senjata: Beryl M762, M416, AKM, dan Custom.
-- Pergantian profil melalui hotkey F1–F4.
-- Simulasi ramp-up dan decay selama firing.
-- Kalibrasi default untuk 800 DPI / ADS 35 / VertSens 1.00–1.02.
+- Panel kontrol GUI berbasis `tkinter` dengan slider untuk tuning.
+- Empat profil senjata dan pergantian cepat dengan F1–F4.
+- Pengaturan ramp-up, decay, kekuatan vertikal/horizontal, dan durasi.
+- Penyimpanan perubahan profil melalui F9 ke `profiles.json`.
+- Kalibrasi bawaan untuk 800 DPI / ADS 35 / VertSens 1.00–1.02.
+
+## Persyaratan
+
+- Python 3.9 atau lebih baru.
+- Windows, macOS, atau Linux dengan desktop GUI.
+- Mouse dan izin OS yang diperlukan untuk membaca input keyboard/mouse.
+- `tkinter` tersedia di instalasi Python. Di Ubuntu/Debian, paketnya dapat dipasang dengan `sudo apt install python3-tk`.
 
 ## Instalasi
 
-Pastikan Python 3.9+ tersedia, lalu jalankan:
+### 1. Unduh repository
+
+Cara paling mudah: buka [repository MyGameRecoil](https://github.com/difaagfi666whoami/mygamerecoil), pilih **Code → Download ZIP**, lalu ekstrak arsipnya. Atau gunakan Git:
 
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/difaagfi666whoami/mygamerecoil.git
+cd mygamerecoil
 ```
 
-`tkinter` biasanya disertakan bersama Python. Pada beberapa distribusi Linux, instal paket `python3-tk` jika diperlukan.
+Jika mengunduh ZIP, buka Terminal atau Command Prompt di folder hasil ekstrak yang berisi `requirements.txt` dan `no_recoil.py`.
+
+### 2. Pasang dependency
+
+Jalankan perintah yang sesuai dengan sistem operasi:
+
+| Sistem | Perintah |
+| --- | --- |
+| Windows | `py -m pip install -r requirements.txt` |
+| macOS | `python3 -m pip install -r requirements.txt` |
+| Linux | `python3 -m pip install -r requirements.txt` |
+
+Jika perintah `py` tersedia di Windows, gunakan itu untuk memastikan paket terpasang pada Python yang benar. Di macOS/Linux, gunakan `python3`.
 
 ## Menjalankan
 
-```bash
-python no_recoil.py
-```
+Dari folder repository yang sama, jalankan:
+
+| Sistem | Perintah |
+| --- | --- |
+| Windows | `py no_recoil.py` |
+| macOS | `python3 no_recoil.py` |
+| Linux | `python3 no_recoil.py` |
+
+Panel **NO-RECOIL PANEL** akan terbuka dengan status awal **OFF**. Biarkan panel tetap terbuka selama skrip berjalan; menutup panel akan menghentikannya. Profil dimuat dari `profiles.json` di folder kerja saat ini.
+
+## Cara menggunakan panel
+
+1. Pastikan kamu berada di lingkungan pengujian yang mengizinkan skrip input.
+2. Pilih profil dari daftar di panel, atau tekan F1–F4.
+3. Tekan F8 untuk mengaktifkan atau menonaktifkan skrip. Status panel menunjukkan ON/OFF.
+4. Saat pengujian, tahan klik kiri untuk menjalankan kompensasi; lepaskan klik untuk menghentikannya.
+5. Ubah slider untuk menyesuaikan parameter. Tekan F9 atau klik **Save Profile** untuk menyimpan perubahan ke `profiles.json`.
+6. Tekan F8 untuk OFF sebelum alt-tab atau menggunakan aplikasi lain, lalu tekan F10 untuk keluar.
+
+Skrip tidak memiliki deteksi jendela aktif. Karena itu, saat ON, tahan klik kiri di aplikasi mana pun dapat memicu gerakan mouse. Selalu matikan F8 sebelum berpindah aplikasi.
 
 ## Hotkeys
 
 | Tombol | Aksi |
 | --- | --- |
-| F8 | Toggle script ON/OFF |
+| F8 | Toggle skrip ON/OFF |
 | F1 | Pilih profil Beryl M762 |
 | F2 | Pilih profil M416 |
 | F3 | Pilih profil AKM |
 | F4 | Pilih profil Custom |
-| F9 | Simpan pengaturan ke profil aktif |
+| F9 | Simpan pengaturan profil aktif |
 | F10 | Keluar |
 
-## Kalibrasi Default
+Kamu juga bisa memilih profil dan mengaktifkan skrip dari panel GUI.
 
-| Profil | Vertical | Horizontal | Tick rate | Ramp-up ticks | Decay ticks | Decay factor | Durasi maks. | Hotkey |
+## Profil dan nilai bawaan
+
+| Profil | Vertical Strength | Horizontal Strength | Tick rate | Ramp-up ticks | Decay ticks | Decay factor | Durasi maks. | Hotkey |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | Beryl M762 | 8 | 1 | 0.01 s | 7 | 40 | 0.65 | 4.0 s | F1 |
 | M416 | 5 | 1 | 0.01 s | 5 | 35 | 0.70 | 4.0 s | F2 |
 | AKM | 9 | 2 | 0.01 s | 8 | 45 | 0.60 | 4.0 s | F3 |
 | Custom | 6 | 0 | 0.01 s | 5 | 35 | 0.70 | 4.0 s | F4 |
 
-## Tuning Cepat
+Nilai ini hanya titik awal. Hasil dapat berbeda bergantung pada pengaturan dan lingkungan pengujian. Ubah slider sedikit demi sedikit, lalu simpan dengan F9 jika ingin mempertahankan perubahan.
 
-| Gejala | Fix |
+## Troubleshooting
+
+| Masalah | Yang bisa dicoba |
 | --- | --- |
-| Tarikan vertikal terlalu kuat | Turunkan `Vertical Strength` sedikit demi sedikit. |
-| Tarikan vertikal kurang terasa | Naikkan `Vertical Strength` secara bertahap. |
-| Gerakan horizontal tidak sesuai | Sesuaikan `Horizontal Strength` atau edit `horizontal_pattern` pada profil. |
-| Respons terasa terlalu cepat atau patah-patah | Sesuaikan `Tick Rate` dan lakukan pengujian bertahap. |
-| Pengaturan kembali setelah program dibuka ulang | Tekan F9 atau tombol **Save Profile** untuk menyimpan profil. |
+| `python` atau `pip` tidak ditemukan | Windows: coba `py`; macOS/Linux: coba `python3 -m pip`. Pastikan Python 3.9+ terpasang. |
+| `No module named 'pynput'` | Dari folder proyek, jalankan kembali perintah instalasi dependency di atas. |
+| `No module named 'tkinter'` | Linux: pasang paket `python3-tk` melalui pengelola paket distro. Pada OS lain, gunakan instalasi Python yang menyertakan Tcl/Tk. |
+| Panel GUI tidak muncul | Pastikan kamu menjalankan skrip dari sesi desktop, bukan terminal tanpa GUI. |
+| Input keyboard/mouse tidak terdeteksi | Periksa izin aksesibilitas/input untuk aplikasi terminal atau Python di pengaturan OS. |
+| Mouse bergerak di aplikasi lain | Tekan F8 untuk OFF sebelum alt-tab. Skrip tidak membatasi input pada jendela tertentu. |
+| Profil tidak tersimpan | Pastikan folder proyek dapat ditulis, lalu simpan dengan F9 atau tombol **Save Profile**. |
 
 ## Disclaimer
 
-Untuk edukasi dan pengujian di lingkungan yang mengizinkan penggunaan script. Penggunaan dapat melanggar aturan game atau layanan terkait; gunakan dengan risiko sendiri. Penulis tidak bertanggung jawab atas penyalahgunaan.
+Proyek ini ditujukan untuk edukasi dan pengujian di lingkungan yang mengizinkan penggunaan skrip input. Penggunaan pada game atau layanan online dapat melanggar ketentuan layanan dan berisiko menyebabkan sanksi akun. Gunakan dengan risiko sendiri. Penulis tidak bertanggung jawab atas penyalahgunaan.
 
 ## License
 
-MIT. Lihat file [LICENSE](LICENSE).
+MIT. Lihat [LICENSE](LICENSE).
