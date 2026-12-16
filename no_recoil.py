@@ -260,9 +260,10 @@ def build_gui():
         var = tk.DoubleVar(value=config.get(key, 0))
         val_lbl = ttk.Label(row, text="", width=6)
         val_lbl.pack(side="right")
+        precision = max(0, len(f"{res:.10f}".rstrip("0").split(".")[-1]))
 
         def on_change(v, k=key, lbl=val_lbl, isi=is_int):
-            val = round(float(v), res)
+            val = round(float(v), precision)
             config[k] = int(val) if isi else val
             lbl.config(text=f"{config[k]}")
             update_status_label()
